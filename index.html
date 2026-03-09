@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Character encoding and responsive viewport setup -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dynamic Weather Dashboard</title>
+
+  <!-- Link to our external stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Google Fonts: Bebas Neue for headings, DM Sans for body text -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ========== MAIN WRAPPER ========== -->
+  <div class="wrapper">
+
+    <!-- ========== HEADER ========== -->
+    <header class="header">
+      <h1 class="logo">☁ WeatherNow</h1>
+      <p class="tagline">Real-time weather at your fingertips</p>
+    </header>
+
+    <!-- ========== SEARCH SECTION ========== -->
+    <!-- Users type a city name here to fetch weather data -->
+    <section class="search-section">
+      <div class="search-box">
+        <!-- Text input for city name -->
+        <input
+          type="text"
+          id="cityInput"
+          class="city-input"
+          placeholder="Enter city name (e.g. Mumbai, London...)"
+          autocomplete="off"
+        />
+        <!-- Button triggers the weather fetch -->
+        <button id="searchBtn" class="search-btn" onclick="getWeather()">
+          Search
+        </button>
+      </div>
+      <!-- Error message shown if city is invalid or not found -->
+      <p id="errorMsg" class="error-msg hidden"></p>
+    </section>
+
+    <!-- ========== WEATHER CARD ========== -->
+    <!-- This entire card is hidden by default and shown after a successful search -->
+    <section id="weatherCard" class="weather-card hidden">
+
+      <!-- City name + country code -->
+      <div class="city-header">
+        <h2 id="cityName" class="city-name"></h2>
+        <span id="countryCode" class="country-badge"></span>
+      </div>
+
+      <!-- Weather icon from OpenWeatherMap + condition label -->
+      <div class="condition-row">
+        <img id="weatherIcon" class="weather-icon" src="" alt="Weather icon" />
+        <p id="weatherCondition" class="condition-text"></p>
+      </div>
+
+      <!-- Large temperature display -->
+      <div class="temp-display">
+        <span id="temperature" class="temp-value"></span>
+        <span class="temp-unit">°C</span>
+      </div>
+
+      <!-- Grid of extra weather stats -->
+      <div class="stats-grid">
+
+        <!-- Feels Like -->
+        <div class="stat-card">
+          <span class="stat-icon">🌡️</span>
+          <p class="stat-label">Feels Like</p>
+          <p id="feelsLike" class="stat-value"></p>
+        </div>
+
+        <!-- Humidity -->
+        <div class="stat-card">
+          <span class="stat-icon">💧</span>
+          <p class="stat-label">Humidity</p>
+          <p id="humidity" class="stat-value"></p>
+        </div>
+
+        <!-- Wind Speed -->
+        <div class="stat-card">
+          <span class="stat-icon">💨</span>
+          <p class="stat-label">Wind Speed</p>
+          <p id="windSpeed" class="stat-value"></p>
+        </div>
+
+        <!-- Visibility -->
+        <div class="stat-card">
+          <span class="stat-icon">👁️</span>
+          <p class="stat-label">Visibility</p>
+          <p id="visibility" class="stat-value"></p>
+        </div>
+
+      </div><!-- /stats-grid -->
+
+      <!-- Timestamp of last update -->
+      <p id="lastUpdated" class="last-updated"></p>
+
+    </section><!-- /weatherCard -->
+
+    <!-- ========== LOADING SPINNER ========== -->
+    <!-- Shown while the API request is in progress -->
+    <div id="loader" class="loader hidden">
+      <div class="spinner"></div>
+      <p>Fetching weather data…</p>
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+      <p>Powered by <a href="https://openweathermap.org/" target="_blank">OpenWeatherMap API</a></p>
+    </footer>
+
+  </div><!-- /wrapper -->
+
+  <!-- Link to our external JavaScript file -->
+  <!-- Placed at the bottom so the DOM is fully loaded before the script runs -->
+  <script src="script.js"></script>
+
+</body>
+</html>
